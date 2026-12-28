@@ -73,3 +73,38 @@ testInput(
     repoUrl: "https://github.com/rhys-vdw/lua-doc-extractor/blob/main/",
   }
 );
+
+testInput(
+  "Places the source link after each expanded function description",
+  dedent`
+    /***
+     * Shared description.
+     * @function Foo
+     *
+     * Details for Foo.
+     * @function Bar Details for Bar.
+     * @param x number
+     */
+  `,
+  dedent`
+    ---Shared description.
+    ---
+    ---Details for Foo.
+    ---
+    ---[<a href="https://example.com/file.c#L1-L8" target="_blank">source</a>]
+    ---
+    ---@param x number
+    function Foo(x) end
+
+    ---Shared description.
+    ---
+    ---Details for Bar.
+    ---
+    ---[<a href="https://example.com/file.c#L1-L8" target="_blank">source</a>]
+    ---
+    ---@param x number
+    function Bar(x) end
+  `,
+  undefined,
+  { repoUrl: "https://example.com", path: "file.c" }
+);
