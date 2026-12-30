@@ -1,5 +1,9 @@
 # lua-doc-extractor
 
+> **This project has moved.** It's been rewritten in Rust as
+> [lua-doc-extractor-rs](https://github.com/rhys-vdw/lua-doc-extractor-rs).
+> This repository is archived.
+
 [![npm](https://img.shields.io/npm/v/lua-doc-extractor.svg?style=flat-square)](https://www.npmjs.com/package/lua-doc-extractor)
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 
