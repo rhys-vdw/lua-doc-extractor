@@ -1,5 +1,5 @@
 import { join } from "path";
-import { Doc } from "./doc";
+import { Doc, filterAttributes } from "./doc";
 import { joinLines } from "./utility";
 
 export interface Position {
@@ -46,7 +46,16 @@ export const appendSourceLinks =
           end: doc.end,
         })}`;
 
-        doc.description = joinLines(doc.description, sourceLink);
+        // Each @function description is appended to the shared text after
+        // expansion. Keep its link with it so it remains the last paragraph.
+        const functions = filterAttributes(doc, "function");
+        if (functions.length === 0) {
+          doc.description = joinLines(doc.description, sourceLink);
+        } else {
+          for (const { args } of functions) {
+            args.description = joinLines(args.description, sourceLink);
+          }
+        }
       }
     });
 
