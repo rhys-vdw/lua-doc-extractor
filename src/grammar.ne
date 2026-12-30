@@ -37,7 +37,7 @@ attribute ->
   | %enumAttr __ fieldIdentifier description {% ([,, name, description]) =>
       attr("enum", { name, description })
     %}
-  | %classAttr __ namedType description {% ([,, type, description]) =>
+  | %classAttr __ namedType classDescription {% ([,, type, description]) =>
       attr("class", { type, description })
     %}
   | %returnAttr __ unionType unionDesc {% ([,, type, description]) =>
@@ -93,6 +93,11 @@ envNames ->
 paramName ->
     identifier {% id %}
   | "." "." "." {% () => "..." %}
+
+# Keep inheritance in the description, just like the spaced "Foo : Bar" form.
+classDescription ->
+    description {% id %}
+  | ":" lines {% ([, rest]) => ": " + rest.trimStart() %}
 
 description ->
     __ lines {% ([, d]) => d %}

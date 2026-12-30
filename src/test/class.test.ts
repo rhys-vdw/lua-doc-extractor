@@ -197,3 +197,27 @@ testInput(
     Foo.Bar = {}
   `
 );
+
+testInput(
+  "Accepts class inheritance without spaces",
+  "/*** @class Foo:Bar */",
+  dedent`
+    ---@class Foo : Bar
+    local Foo = {}
+  `
+);
+
+testInput(
+  "Keeps the base types and description after a compact class name",
+  dedent`
+    /***
+     * @class Child<T>: Base<T>, Other Some details.
+     * @field value T
+     */
+  `,
+  dedent`
+    ---@class Child<T> : Base<T>, Other Some details.
+    ---@field value T
+    local Child = {}
+  `
+);
